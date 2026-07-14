@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>ブランド鍼灸師 月間表彰｜成竹グループ</title>
+<style>
+  :root {
+    --navy: #04137D;
+    --navy-light: #1a2ba8;
+    --gold: #c9a227;
+    --gold-bg: #fdf6e3;
+    --bg: #f7f8fc;
+    --card: #ffffff;
+    --text: #1f2430;
+    --muted: #6b7280;
+    --line: #e5e8f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+
+  header.hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff; padding: 40px 16px 32px; text-align: center;
+  }
+  .hero .brand { font-size: 13px; letter-spacing: .2em; opacity: .85; }
+  .hero h1 { font-size: 26px; margin: 8px 0 4px; letter-spacing: .05em; }
+  .hero .sub { font-size: 13px; opacity: .85; }
+
+  .month-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 24px 0 8px; }
+  .month-tabs button {
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    padding: 8px 18px; border-radius: 999px; font-size: 14px; cursor: pointer;
+  }
+  .month-tabs button.active { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 700; }
+
+  .summary { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 16px 0 8px; }
+  .summary .pill {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 14px; font-size: 13px; color: var(--muted);
+  }
+  .summary .pill b { color: var(--text); font-size: 16px; margin-left: 4px; }
+
+  section { margin-top: 36px; }
+  .sec-label { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .sec-label .num { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: .15em; }
+  .sec-label h2 { font-size: 20px; letter-spacing: .04em; }
+
+  .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .award-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px 18px; text-align: center; position: relative; overflow: hidden;
+  }
+  .award-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--gold), #e8d48a);
+  }
+  .award-card .cat { font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+  .award-card .icon { font-size: 26px; margin: 6px 0 2px; }
+  .award-card .winner { font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+  .award-card .winner .clinic { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 6px; }
+  .award-card .score { margin-top: 6px; font-size: 14px; color: var(--text); }
+  .award-card .score b { color: var(--gold); font-size: 20px; }
+  .award-card .n { font-size: 11px; color: var(--muted); }
+  .award-card.empty .winner { font-size: 14px; font-weight: 600; color: var(--muted); }
+
+  .voices .clinic-block { margin-bottom: 22px; }
+  .voices h3 {
+    font-size: 15px; color: var(--navy); border-left: 4px solid var(--navy);
+    padding-left: 10px; margin-bottom: 10px;
+  }
+  .voice {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 8px; font-size: 14px;
+  }
+  .voice .meta { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .voice .meta .staff { color: var(--navy); font-weight: 700; }
+
+  .env-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; font-size: 14px; }
+  .env-table th, .env-table td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+  .env-table th { background: #eef0f8; color: var(--navy); font-size: 13px; }
+
+  .empty-state {
+    background: var(--gold-bg); border: 1px dashed var(--gold); border-radius: 12px;
+    padding: 24px; text-align: center; font-size: 14px; color: #7a6410;
+  }
+
+  footer.rules {
+    margin-top: 48px; font-size: 12px; color: var(--muted);
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+  }
+  footer.rules b { color: var(--text); }
+  footer.rules ul { margin: 6px 0 0 18px; }
+  .updated { text-align: center; font-size: 11px; color: var(--muted); margin-top: 16px; }
+  .loading { text-align: center; padding: 60px 0; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand">SEICHIKU GROUP</div>
+  <h1>ブランド鍼灸師 月間表彰</h1>
+  <div class="sub">初回施術アンケート｜患者さまの声による表彰</div>
+</header>
+
+<div class="wrap">
+  <div id="app" class="loading">読み込み中…</div>
+</div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbxRv3FjzFFHtsxFMYXRoKuyNCbjI8_aR00wmYnF6JGp72GCGKwZvihk3G5V6-FwDL5sIg/exec';
+
+const AWARDS = [
+  { key: 'setsumei',     icon: '🗣', label: '説明のわかりやすさ賞' },
+  { key: 'anshin',       icon: '🤝', label: '安心感賞' },
+  { key: 'shimei',       icon: '👑', label: '指名率賞（次回もお願いしたい）' },
+  { key: 'satisfaction', icon: '⭐', label: '総合満足度賞' },
+];
+
+let DATA = null;
+let currentMonth = null;
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function monthLabel(key) {
+  const [y, m] = key.split('-');
+  return `${y}年${Number(m)}月`;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const months = Object.keys(DATA.months).sort().reverse();
+
+  if (months.length === 0) {
+    app.className = '';
+    app.innerHTML = `
+      <div class="empty-state" style="margin-top:32px">
+        集計対象の回答はまだありません。<br>
+        ${esc(DATA.startDate)} 以降の初回施術アンケートの回答から自動で集計されます。
+      </div>
+      <div class="updated">最終更新: ${esc(DATA.generatedAt)}</div>`;
+    return;
+  }
+
+  if (!currentMonth || !DATA.months[currentMonth]) currentMonth = months[0];
+  const m = DATA.months[currentMonth];
+
+  // 集計サマリー
+  let total = 0, unknown = 0;
+  const clinicCounts = [];
+  DATA.clinicNames.forEach(cn => {
+    const cl = m.clinics[cn];
+    if (cl) { total += cl.total; unknown += cl.unknownStaff; clinicCounts.push(`${cn} ${cl.total}件`); }
+  });
+
+  // 表彰候補: 全院横断で n >= minResponses
+  const candidates = [];
+  DATA.clinicNames.forEach(cn => {
+    const cl = m.clinics[cn];
+    if (!cl) return;
+    Object.keys(cl.staff).forEach(sn => {
+      const st = cl.staff[sn];
+      if (st.n >= DATA.minResponses) candidates.push({ clinic: cn, name: sn, st });
+    });
+  });
+
+  const awardCards = AWARDS.map(a => {
+    const scored = candidates
+      .filter(c => c.st[a.key] && c.st[a.key].avg !== undefined)
+      .sort((x, y) => y.st[a.key].avg - x.st[a.key].avg);
+    if (scored.length === 0) {
+      return `<div class="award-card empty">
+        <div class="cat">${esc(a.label)}</div>
+        <div class="icon">${a.icon}</div>
+        <div class="winner">表彰ライン（月${DATA.minResponses}件）到達者はまだいません</div>
+      </div>`;
+    }
+    const top = scored[0].st[a.key].avg;
+    const winners = scored.filter(c => c.st[a.key].avg === top);
+    return `<div class="award-card">
+      <div class="cat">${esc(a.label)}</div>
+      <div class="icon">${a.icon}</div>
+      ${winners.map(w => `
+        <div class="winner">${esc(w.name)}<span class="clinic">${esc(w.clinic)}</span></div>
+        <div class="score"><b>${w.st[a.key].avg.toFixed(2)}</b> / 5.00 <span class="n">（回答${w.st[a.key].n}件）</span></div>
+      `).join('')}
+    </div>`;
+  }).join('');
+
+  // 患者さまの声
+  let voicesHtml = '';
+  DATA.clinicNames.forEach(cn => {
+    const cl = m.clinics[cn];
+    if (!cl) return;
+    const blocks = [];
+    Object.keys(cl.staff).forEach(sn => {
+      cl.staff[sn].comments.forEach(cm => {
+        blocks.push(`<div class="voice">
+          <div class="meta"><span class="staff">${esc(sn)}</span>先生 宛（${esc(cm.date)}）</div>
+          ${esc(cm.text)}
+        </div>`);
+      });
+    });
+    if (blocks.length) {
+      voicesHtml += `<div class="clinic-block"><h3>${esc(cn)}</h3>${blocks.join('')}</div>`;
+    }
+  });
+  if (!voicesHtml) voicesHtml = `<div class="empty-state">今月の「良かった点」コメントはまだありません。</div>`;
+
+  // 院の環境スコア（清潔感）
+  const envRows = DATA.clinicNames.map(cn => {
+    const cl = m.clinics[cn];
+    const s = cl && cl.seiketsu ? `${cl.seiketsu.avg.toFixed(2)} / 5.00（${cl.seiketsu.n}件）` : '－';
+    return `<tr><td>${esc(cn)}</td><td>${s}</td></tr>`;
+  }).join('');
+
+  app.className = '';
+  app.innerHTML = `
+    <div class="month-tabs">
+      ${months.map(k => `<button class="${k === currentMonth ? 'active' : ''}" onclick="switchMonth('${k}')">${monthLabel(k)}</button>`).join('')}
+    </div>
+    <div class="summary">
+      <div class="pill">総回答<b>${total}件</b></div>
+      ${clinicCounts.map(c => `<div class="pill">${esc(c)}</div>`).join('')}
+      ${unknown ? `<div class="pill">担当者「わからない」<b>${unknown}件</b></div>` : ''}
+    </div>
+
+    <section>
+      <div class="sec-label"><span class="num">01</span><h2>${monthLabel(currentMonth)}の表彰</h2></div>
+      <div class="awards">${awardCards}</div>
+    </section>
+
+    <section class="voices">
+      <div class="sec-label"><span class="num">02</span><h2>患者さまの声（良かった点）</h2></div>
+      ${voicesHtml}
+    </section>
+
+    <section>
+      <div class="sec-label"><span class="num">03</span><h2>院の環境スコア（清潔感・雰囲気）</h2></div>
+      <table class="env-table">
+        <tr><th>院</th><th>平均スコア</th></tr>
+        ${envRows}
+      </table>
+    </section>
+
+    <footer class="rules">
+      <b>集計ルール</b>
+      <ul>
+        <li>集計対象：${esc(DATA.startDate)} 以降の「初回施術アンケート」回答（3院共通・無記名）</li>
+        <li>表彰対象：その月に担当としての回答が ${DATA.minResponses} 件以上あった施術者</li>
+        <li>スコアは患者さまの5段階評価の平均値。同率1位は連名で表彰</li>
+        <li>担当者「わからない・覚えていない」の回答は院の集計のみに反映</li>
+      </ul>
+    </footer>
+    <div class="updated">最終更新: ${esc(DATA.generatedAt)}（ページを開くたびに最新データを取得します）</div>
+  `;
+}
+
+function switchMonth(k) { currentMonth = k; render(); }
+
+fetch(API_URL)
+  .then(r => r.json())
+  .then(d => { DATA = d; render(); })
+  .catch(e => {
+    document.getElementById('app').innerHTML =
+      `<div class="empty-state" style="margin-top:32px">データの取得に失敗しました。時間をおいて再読み込みしてください。<br><small>${esc(e.message)}</small></div>`;
+  });
+</script>
+</body>
+</html>
